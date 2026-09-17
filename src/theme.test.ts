@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  BUSINESS_THEME_CSS,
   DEFAULT_THEME_CSS,
   FOREST_THEME_CSS,
   getThemeCss,
@@ -16,6 +17,7 @@ describe("getThemeCss", () => {
     expect(getThemeCss("forest")).toBe(FOREST_THEME_CSS);
     expect(getThemeCss("sunset")).toBe(SUNSET_THEME_CSS);
     expect(getThemeCss("stone")).toBe(STONE_THEME_CSS);
+    expect(getThemeCss("business")).toBe(BUSINESS_THEME_CSS);
   });
 
   it("returns undefined for an unknown theme name", () => {
@@ -36,6 +38,7 @@ describe("getThemeCss", () => {
       "forest",
       "sunset",
       "stone",
+      "business",
     ]);
   });
 });

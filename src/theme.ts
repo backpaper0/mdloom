@@ -1567,6 +1567,320 @@ html, body {
 `;
 
 /**
+ * mdloom Business Theme.
+ * ビジネスシーン(企業サイト・提案書・業務文書)向けの低彩度navy/slate系配色。
+ * 見出し#1e293b・本文#44505c on #f8fafc(コントラスト比7.88:1、WCAG AA基準4.5:1を充足)。
+ * 装飾(box-shadow alpha 0.08、border-radius 4px前後)は既存Theme中最も控えめな
+ * STONE_THEME_CSSよりさらに抑制しており、装飾自体をTheme間で揃える制約はない
+ * (ADR 0004)。セレクタ構成はDefault Themeと同一で、配色・装飾値のみが異なる(ADR 0003)。
+ */
+export const BUSINESS_THEME_CSS = `:root {
+  --business-bg: #f8fafc;
+  --business-text: #44505c;
+  --business-heading: #1e293b;
+  --business-pink: #dde4ec;
+  --business-purple: #d6e0eb;
+  --business-blue: #d0dcea;
+  --business-mint: #dbe4ea;
+  --business-yellow: #e8edf2;
+  --business-peach: #e2e8ee;
+  --business-border: #dbe3ea;
+  --business-accent: #3b5978;
+  --business-link: #2b4a68;
+  --business-code-bg: #eef2f6;
+  --business-quote-bg: #eef3f7;
+  --business-shadow: rgba(30, 41, 59, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+.markdown-body {
+  font-family: "UD Digi Kyokasho NP-R", "UD Digi Kyokasho NP",
+    "UD Digi Kyokasho N-R", "UD Digi Kyokasho N", "UDデジタル教科書体 NP-R",
+    "Segoe UI", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  background: var(--business-bg);
+  color: var(--business-text);
+  font-size: 15px;
+  line-height: 1.85;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 3rem;
+  letter-spacing: 0.02em;
+}
+
+/* Headings */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  color: var(--business-heading);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 1.8em;
+  margin-bottom: 0.7em;
+}
+
+.markdown-body h1 {
+  font-size: 2.2em;
+  padding-bottom: 0.4em;
+  background: linear-gradient(120deg, #1e293b, #3b5978, #5b7fa0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  border-bottom: 3px solid var(--business-accent);
+}
+
+.markdown-body h2 {
+  font-size: 1.6em;
+  padding: 0.2em 0.7em;
+  border-left: 5px solid var(--business-accent);
+  background: linear-gradient(90deg, var(--business-purple), transparent);
+  border-radius: 0 4px 4px 0;
+}
+
+.markdown-body h3 {
+  font-size: 1.3em;
+  padding-bottom: 0.3em;
+  border-bottom: 2px dashed var(--business-border);
+}
+
+.markdown-body h4 {
+  font-size: 1.1em;
+}
+
+.markdown-body h4::before {
+  content: "▪ ";
+  color: var(--business-accent);
+}
+
+/* Links */
+.markdown-body a {
+  color: var(--business-link);
+  text-decoration: none;
+  border-bottom: 1px solid var(--business-accent);
+  transition: all 0.2s ease;
+}
+
+.markdown-body a:hover {
+  color: var(--business-heading);
+  background: var(--business-purple);
+  border-radius: 3px;
+}
+
+/* Paragraphs & lists */
+.markdown-body p {
+  margin: 1em 0;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 1.6em;
+}
+
+.markdown-body li {
+  margin: 0.4em 0;
+}
+
+.markdown-body ul li::marker {
+  color: var(--business-accent);
+}
+
+.markdown-body ol li::marker {
+  color: var(--business-accent);
+  font-weight: 700;
+}
+
+/* Blockquote */
+.markdown-body blockquote {
+  margin: 1.2em 0;
+  padding: 0.8em 1.4em;
+  background: var(--business-quote-bg);
+  border-left: 5px solid var(--business-accent);
+  border-radius: 0 4px 4px 0;
+  color: var(--business-text);
+  box-shadow: 0 1px 4px var(--business-shadow);
+}
+
+.markdown-body blockquote p {
+  margin: 0.3em 0;
+}
+
+/* Inline code */
+.markdown-body code {
+  font-family: "Cascadia Code", "Fira Code", "Consolas", monospace;
+  background: var(--business-code-bg);
+  color: #2b4a68;
+  padding: 0.15em 0.45em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* Code block */
+.markdown-body pre {
+  background: var(--business-code-bg);
+  padding: 1.2em;
+  border-radius: 4px;
+  overflow: auto;
+  border: 1px solid var(--business-border);
+  box-shadow: 0 2px 8px var(--business-shadow);
+}
+
+.markdown-body pre code {
+  background: transparent;
+  color: var(--business-text);
+  padding: 0;
+  font-size: 1em;
+  line-height: 1.6;
+}
+
+/* Tables */
+.markdown-body table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  margin: 1.4em 0;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--business-shadow);
+}
+
+.markdown-body th {
+  background: linear-gradient(120deg, var(--business-purple), var(--business-pink));
+  color: var(--business-heading);
+  font-weight: 700;
+  padding: 0.7em 1em;
+  text-align: left;
+}
+
+.markdown-body td {
+  padding: 0.6em 1em;
+  border-top: 1px solid var(--business-border);
+}
+
+.markdown-body tr:nth-child(even) td {
+  background: var(--business-quote-bg);
+}
+
+.markdown-body tr:hover td {
+  background: var(--business-blue);
+}
+
+/* Horizontal rule */
+.markdown-body hr {
+  border: none;
+  height: 2px;
+  margin: 2.5em 0;
+  background: linear-gradient(90deg, transparent, var(--business-border), transparent);
+  border-radius: 2px;
+}
+
+/* Images */
+.markdown-body img {
+  max-width: 100%;
+  border-radius: 4px;
+  box-shadow: 0 3px 10px var(--business-shadow);
+}
+
+/* Image Viewer への導線 (CONTEXT.md: Image / Image Viewer) */
+.mdloom-image {
+  cursor: zoom-in;
+}
+
+.mdloom-image:hover,
+.mdloom-image:focus-visible {
+  box-shadow: 0 3px 10px var(--business-shadow);
+  outline: none;
+}
+
+/* Task lists */
+.markdown-body input[type="checkbox"] {
+  accent-color: var(--business-accent);
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: middle;
+}
+
+/* Emphasis */
+.markdown-body strong {
+  color: var(--business-heading);
+  font-weight: 700;
+}
+
+.markdown-body mark {
+  background: var(--business-yellow);
+  color: var(--business-text);
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+}
+
+/* Diagram Viewer への導線 (CONTEXT.md: Diagram / Diagram Viewer) */
+.mdloom-diagram {
+  position: relative;
+  margin: 1.4em 0;
+  background: var(--business-quote-bg);
+  border: 1px solid var(--business-border);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px var(--business-shadow);
+  padding: 1.4rem;
+  text-align: center;
+  cursor: zoom-in;
+}
+
+.mdloom-diagram:hover,
+.mdloom-diagram:focus-visible {
+  box-shadow: 0 3px 10px var(--business-shadow);
+  outline: none;
+}
+
+.mdloom-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.mdloom-diagram::after {
+  content: "\\1F50D クリックで拡大表示";
+  display: block;
+  margin-top: 0.8rem;
+  font-size: 0.8em;
+  color: var(--business-heading);
+}
+
+/* Source Viewer への導線 (CONTEXT.md: Source Viewer) */
+.mdloom-toolbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.2rem 3rem 0;
+  text-align: right;
+}
+
+.mdloom-source-viewer-trigger {
+  font: inherit;
+  font-size: 0.85em;
+  color: var(--business-heading);
+  background: var(--business-quote-bg);
+  border: 1px solid var(--business-border);
+  border-radius: 4px;
+  padding: 0.5em 1em;
+  cursor: pointer;
+}
+
+.mdloom-source-viewer-trigger:hover,
+.mdloom-source-viewer-trigger:focus-visible {
+  box-shadow: 0 2px 8px var(--business-shadow);
+  outline: none;
+}
+`;
+
+/**
  * Theme名からCSSを引くレジストリ。新規Themeは、ここへ自己完結したCSS文字列を
  * 1エントリ追加するだけで済む(ADR 0003)。
  */
@@ -1576,6 +1890,7 @@ const THEMES: Readonly<Record<string, string>> = {
   forest: FOREST_THEME_CSS,
   sunset: SUNSET_THEME_CSS,
   stone: STONE_THEME_CSS,
+  business: BUSINESS_THEME_CSS,
 };
 
 /** 利用可能なTheme名の一覧を返す。 */

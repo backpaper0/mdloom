@@ -31,7 +31,7 @@ describe("run", () => {
 
     expect(exitCode).toBe(0);
     expect(write).toHaveBeenCalledWith(
-      "default\nocean\nforest\nsunset\nstone\n",
+      "default\nocean\nforest\nsunset\nstone\nbusiness\n",
     );
     write.mockRestore();
   });
