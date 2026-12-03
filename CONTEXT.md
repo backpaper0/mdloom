@@ -32,6 +32,10 @@ _Avoid_: 画像ファイル、アセット
 Output内でImageを開くと別タブで表示される、拡大閲覧専用のビュー。Diagram Viewer・Source Viewerと同じくOutput内で完結し、外部アセットに依存しない。
 _Avoid_: プレビュー、ポップアップ
 
+**Table of Contents**:
+`--toc`指定時にOutputの先頭(Documentが見出しh1で始まる場合はその直後)へ置かれる、Documentのh2〜h3見出しへのリンクを入れ子で並べた目次。略称はTOC。
+_Avoid_: 目次リスト、インデックス
+
 **Theme**:
 Outputに適用されるフォントとCSSの組。変換時に差し替え可能。
 _Avoid_: スタイル、スキン

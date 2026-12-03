@@ -1,1 +1,1 @@
-export { convertMarkdownToHtml } from "./convert.js";
+export { type ConvertOptions, convertMarkdownToHtml } from "./convert.js";

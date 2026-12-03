@@ -41,4 +41,13 @@ describe("getThemeCss", () => {
       "business",
     ]);
   });
+
+  it.each(listThemeNames())(
+    "styles the Table of Contents in the %s Theme",
+    (name) => {
+      const css = getThemeCss(name);
+      expect(css).toContain(".markdown-body .mdloom-toc {");
+      expect(css).toContain(".markdown-body .mdloom-toc-title {");
+    },
+  );
 });

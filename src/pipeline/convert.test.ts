@@ -53,8 +53,36 @@ describe("convertMarkdownToHtml", () => {
       dir,
     );
 
-    expect(html).toContain("<h1>Title</h1>");
+    expect(html).toContain('<h1 id="title">Title</h1>');
     expect(html).toContain("<strong>world</strong>");
+  });
+
+  it("does not insert a TOC unless the toc option is set", async () => {
+    const html = await convertMarkdownToHtml("# Title\n\n## A\n", dir);
+
+    expect(html).not.toContain("mdloom-toc");
+    expect(html).toContain('<h2 id="a">A</h2>');
+  });
+
+  it("inserts a TOC after the leading h1 when the toc option is set", async () => {
+    const html = await convertMarkdownToHtml("# Title\n\n## A\n", dir, {
+      toc: true,
+    });
+
+    expect(html).toContain(
+      '<h1 id="title">Title</h1>\n<nav class="mdloom-toc"><p class="mdloom-toc-title">目次</p><ul><li><a href="#a">A</a></li></ul></nav>',
+    );
+  });
+
+  it("keeps placeholder replacement working alongside a TOC", async () => {
+    const html = await convertMarkdownToHtml(
+      "# Title\n\n## Code\n\n```ts\nconst x = 1;\n```\n",
+      dir,
+      { toc: true },
+    );
+
+    expect(html).toContain('<a href="#code">Code</a>');
+    expect(html).not.toContain("mdloom-code-0");
   });
 
   it("renders GFM tables, task lists, and strikethrough", async () => {
