@@ -13,10 +13,16 @@ import {
 } from "./diagram.js";
 import { highlightCode } from "./highlight.js";
 import { embedImage } from "./image.js";
+import { assignHeadingIds, insertToc } from "./toc.js";
 
 const MERMAID_LANG = "mermaid";
 const VEGA_LANG = "vega";
 const VEGA_LITE_LANG = "vega-lite";
+
+export interface ConvertOptions {
+  /** Insert a Table of Contents of the h2–h3 headings (`--toc`). */
+  readonly toc?: boolean;
+}
 
 interface PendingCodeBlock {
   readonly marker: string;
@@ -30,11 +36,14 @@ interface PendingCodeBlock {
  * become Shiki-highlighted `<pre>` blocks, and local Images become embedded
  * `data:` URIs (see `image.ts`) resolved against `baseDir`. The result is
  * the converted content only — wrapping it in a full document with a Theme,
- * Diagram Viewer, and Image Viewer is out of scope here.
+ * Diagram Viewer, and Image Viewer is out of scope here. Every heading gets
+ * a GitHub-compatible slug `id`; with `options.toc`, a Table of Contents is
+ * inserted as well (see `toc.ts`).
  */
 export async function convertMarkdownToHtml(
   markdown: string,
   baseDir: string,
+  options: ConvertOptions = {},
 ): Promise<string> {
   const tree = unified()
     .use(remarkParse)
@@ -47,6 +56,8 @@ export async function convertMarkdownToHtml(
   const imageNodes: Image[] = [];
   let diagramIndex = 0;
   let codeIndex = 0;
+
+  const headings = assignHeadingIds(tree);
 
   visit(tree, "image", (node: Image) => {
     imageNodes.push(node);
@@ -89,6 +100,9 @@ export async function convertMarkdownToHtml(
   }
 
   const hastTree = unified().use(remarkRehype).runSync(tree);
+  if (options.toc) {
+    insertToc(hastTree, headings);
+  }
   let html = unified().use(rehypeStringify).stringify(hastTree);
 
   for (const { id } of [...diagramRequests, ...vegaRequests]) {

@@ -284,6 +284,39 @@ html, body {
   color: var(--pastel-heading);
 }
 
+/* Table of Contents (CONTEXT.md: Table of Contents) */
+.markdown-body .mdloom-toc {
+  margin: 1.5em 0 2em;
+  padding: 1em 1.6em;
+  background: var(--pastel-quote-bg);
+  border: 1px solid var(--pastel-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px var(--pastel-shadow);
+}
+
+.markdown-body .mdloom-toc-title {
+  margin: 0 0 0.4em;
+  font-weight: 700;
+  color: var(--pastel-heading);
+}
+
+.markdown-body .mdloom-toc ul {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.markdown-body .mdloom-toc li {
+  margin: 0.2em 0;
+}
+
+.markdown-body .mdloom-toc a {
+  border-bottom: none;
+}
+
+.markdown-body .mdloom-toc a:hover {
+  border-bottom: 1px solid var(--pastel-accent);
+}
+
 /* Source Viewer への導線 (CONTEXT.md: Source Viewer) */
 .mdloom-toolbar {
   max-width: 1200px;
@@ -596,6 +629,39 @@ html, body {
   margin-top: 0.8rem;
   font-size: 0.8em;
   color: var(--ocean-heading);
+}
+
+/* Table of Contents (CONTEXT.md: Table of Contents) */
+.markdown-body .mdloom-toc {
+  margin: 1.5em 0 2em;
+  padding: 1em 1.6em;
+  background: var(--ocean-quote-bg);
+  border: 1px solid var(--ocean-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px var(--ocean-shadow);
+}
+
+.markdown-body .mdloom-toc-title {
+  margin: 0 0 0.4em;
+  font-weight: 700;
+  color: var(--ocean-heading);
+}
+
+.markdown-body .mdloom-toc ul {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.markdown-body .mdloom-toc li {
+  margin: 0.2em 0;
+}
+
+.markdown-body .mdloom-toc a {
+  border-bottom: none;
+}
+
+.markdown-body .mdloom-toc a:hover {
+  border-bottom: 1px solid var(--ocean-accent);
 }
 
 /* Source Viewer への導線 (CONTEXT.md: Source Viewer) */
@@ -912,6 +978,39 @@ html, body {
   color: var(--forest-heading);
 }
 
+/* Table of Contents (CONTEXT.md: Table of Contents) */
+.markdown-body .mdloom-toc {
+  margin: 1.5em 0 2em;
+  padding: 1em 1.6em;
+  background: var(--forest-quote-bg);
+  border: 1px solid var(--forest-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px var(--forest-shadow);
+}
+
+.markdown-body .mdloom-toc-title {
+  margin: 0 0 0.4em;
+  font-weight: 700;
+  color: var(--forest-heading);
+}
+
+.markdown-body .mdloom-toc ul {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.markdown-body .mdloom-toc li {
+  margin: 0.2em 0;
+}
+
+.markdown-body .mdloom-toc a {
+  border-bottom: none;
+}
+
+.markdown-body .mdloom-toc a:hover {
+  border-bottom: 1px solid var(--forest-accent);
+}
+
 /* Source Viewer への導線 (CONTEXT.md: Source Viewer) */
 .mdloom-toolbar {
   max-width: 1200px;
@@ -1224,6 +1323,39 @@ html, body {
   margin-top: 0.8rem;
   font-size: 0.8em;
   color: var(--sunset-heading);
+}
+
+/* Table of Contents (CONTEXT.md: Table of Contents) */
+.markdown-body .mdloom-toc {
+  margin: 1.5em 0 2em;
+  padding: 1em 1.6em;
+  background: var(--sunset-quote-bg);
+  border: 1px solid var(--sunset-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px var(--sunset-shadow);
+}
+
+.markdown-body .mdloom-toc-title {
+  margin: 0 0 0.4em;
+  font-weight: 700;
+  color: var(--sunset-heading);
+}
+
+.markdown-body .mdloom-toc ul {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.markdown-body .mdloom-toc li {
+  margin: 0.2em 0;
+}
+
+.markdown-body .mdloom-toc a {
+  border-bottom: none;
+}
+
+.markdown-body .mdloom-toc a:hover {
+  border-bottom: 1px solid var(--sunset-accent);
 }
 
 /* Source Viewer への導線 (CONTEXT.md: Source Viewer) */
@@ -1540,6 +1672,39 @@ html, body {
   color: var(--stone-heading);
 }
 
+/* Table of Contents (CONTEXT.md: Table of Contents) */
+.markdown-body .mdloom-toc {
+  margin: 1.5em 0 2em;
+  padding: 1em 1.6em;
+  background: var(--stone-quote-bg);
+  border: 1px solid var(--stone-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px var(--stone-shadow);
+}
+
+.markdown-body .mdloom-toc-title {
+  margin: 0 0 0.4em;
+  font-weight: 700;
+  color: var(--stone-heading);
+}
+
+.markdown-body .mdloom-toc ul {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.markdown-body .mdloom-toc li {
+  margin: 0.2em 0;
+}
+
+.markdown-body .mdloom-toc a {
+  border-bottom: none;
+}
+
+.markdown-body .mdloom-toc a:hover {
+  border-bottom: 1px solid var(--stone-accent);
+}
+
 /* Source Viewer への導線 (CONTEXT.md: Source Viewer) */
 .mdloom-toolbar {
   max-width: 1200px;
@@ -1852,6 +2017,39 @@ html, body {
   margin-top: 0.8rem;
   font-size: 0.8em;
   color: var(--business-heading);
+}
+
+/* Table of Contents (CONTEXT.md: Table of Contents) */
+.markdown-body .mdloom-toc {
+  margin: 1.5em 0 2em;
+  padding: 1em 1.6em;
+  background: var(--business-quote-bg);
+  border: 1px solid var(--business-border);
+  border-radius: 4px;
+  box-shadow: 0 4px 14px var(--business-shadow);
+}
+
+.markdown-body .mdloom-toc-title {
+  margin: 0 0 0.4em;
+  font-weight: 700;
+  color: var(--business-heading);
+}
+
+.markdown-body .mdloom-toc ul {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.markdown-body .mdloom-toc li {
+  margin: 0.2em 0;
+}
+
+.markdown-body .mdloom-toc a {
+  border-bottom: none;
+}
+
+.markdown-body .mdloom-toc a:hover {
+  border-bottom: 1px solid var(--business-accent);
 }
 
 /* Source Viewer への導線 (CONTEXT.md: Source Viewer) */

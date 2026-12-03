@@ -53,6 +53,7 @@ export async function run(argv: readonly string[]): Promise<number> {
     theme?: string;
     css?: string;
     font?: string;
+    toc?: boolean;
     help?: boolean;
   };
   let positionals: string[];
@@ -64,6 +65,7 @@ export async function run(argv: readonly string[]): Promise<number> {
         theme: { type: "string" },
         css: { type: "string" },
         font: { type: "string" },
+        toc: { type: "boolean" },
         help: { type: "boolean", short: "h" },
       },
       allowPositionals: true,
@@ -101,7 +103,9 @@ export async function run(argv: readonly string[]): Promise<number> {
 
   try {
     const markdown = await readFile(input, "utf-8");
-    const contentHtml = await convertMarkdownToHtml(markdown, dirname(input));
+    const contentHtml = await convertMarkdownToHtml(markdown, dirname(input), {
+      toc: values.toc,
+    });
     const css = values.css ? await readFile(values.css, "utf-8") : themeCss;
     const fontCss = values.font
       ? await readFile(values.font, "utf-8")

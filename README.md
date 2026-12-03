@@ -57,7 +57,7 @@ npx mdloom examples/example.md -o example.html
 ## 使い方
 
 ```sh
-mdloom <input.md> -o <output.html> [--theme <name>] [--css <path>] [--font <path>]
+mdloom <input.md> -o <output.html> [--theme <name>] [--css <path>] [--font <path>] [--toc]
 ```
 
 - `<input.md>`: 変換対象のMarkdownファイル(Document)
@@ -65,6 +65,9 @@ mdloom <input.md> -o <output.html> [--theme <name>] [--css <path>] [--font <path
 - `--theme <name>`: 使用するTheme名を指定します(省略時はDefault Theme)。存在しない名前を指定するとエラーになります。
 - `--css <path>`: Themeの代わりに使う独自のCSSファイル(`--theme`との同時指定はエラーになります)
 - `--font <path>`: フォントを差し替えるCSSファイル(フォントファイルの埋め込み自体は行わないため、`@font-face`等の記述はこのCSS側で用意してください)
+- `--toc`: Documentのh2〜h3見出しへのリンクを並べたTable of Contents(目次)をOutputの先頭(Documentがh1で始まる場合はその直後)に挿入します。`--css`で独自CSSを使う場合、Table of Contentsのスタイル(`.mdloom-toc`)は独自CSS側で用意してください。
+
+`--toc`の有無に関係なく、すべての見出しにはGitHub互換の`id`(例: `## 使い方` → `id="使い方"`)が付くため、Document内に`[使い方](#使い方)`のように書いた見出しへのリンクもOutputでそのまま機能します。
 
 利用可能なTheme名の一覧表示や、ThemeのCSSをファイルへ書き出したい場合は`mdloom theme`サブコマンドを使います。
 

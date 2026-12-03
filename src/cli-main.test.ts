@@ -100,7 +100,8 @@ describe("run", () => {
     expect(exitCode).toBe(0);
     const html = await readFile(output, "utf-8");
     expect(html).toContain("<title>doc</title>");
-    expect(html).toContain("<h1>Hello</h1>");
+    expect(html).toContain('<h1 id="hello">Hello</h1>');
+    expect(html).not.toContain('<nav class="mdloom-toc">');
     expect(html).toContain(DEFAULT_THEME_CSS);
     expect(html).toContain('<div id="mdloom-source" hidden># Hello');
     // Default Theme が markdown-body / mdloom-diagram をスタイリングしていることの回帰確認
@@ -287,6 +288,20 @@ describe("run", () => {
     const html = await readFile(output, "utf-8");
     expect(html).toContain(DEFAULT_THEME_CSS);
     expect(html).toContain("@font-face { font-family: Custom; }");
+  });
+
+  it("inserts a Table of Contents when --toc is passed", async () => {
+    const input = join(dir, "doc.md");
+    const output = join(dir, "doc.html");
+    await writeFile(input, "# Hello\n\n## World\n", "utf-8");
+
+    const exitCode = await run([input, "-o", output, "--toc"]);
+
+    expect(exitCode).toBe(0);
+    const html = await readFile(output, "utf-8");
+    expect(html).toContain(
+      '<nav class="mdloom-toc"><p class="mdloom-toc-title">目次</p><ul><li><a href="#world">World</a></li></ul></nav>',
+    );
   });
 
   it("embeds a local Image referenced relative to the input file, regardless of cwd", async () => {
