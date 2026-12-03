@@ -5,7 +5,7 @@ import { buildHtmlDocument } from "./document.js";
 import { convertMarkdownToHtml } from "./pipeline/index.js";
 import { DEFAULT_THEME_CSS, getThemeCss, listThemeNames } from "./theme.js";
 
-const USAGE = `usage: mdloom <input.md> -o <output.html> [--theme <name>] [--css <path>] [--font <path>]
+const USAGE = `usage: mdloom <input.md> -o <output.html> [--theme <name>] [--css <path>] [--font <path>] [--toc]
        mdloom theme list
        mdloom theme css [name]`;
 

@@ -348,6 +348,7 @@ describe("run", () => {
     expect(write).toHaveBeenCalledWith(
       expect.stringContaining("usage: mdloom"),
     );
+    expect(write).toHaveBeenCalledWith(expect.stringContaining("[--toc]"));
     write.mockRestore();
   });
 
