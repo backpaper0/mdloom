@@ -173,14 +173,18 @@ html, body {
 }
 
 /* Tables */
+.markdown-body .mdloom-table {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.4em 0;
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: 0 4px 14px var(--pastel-shadow);
+}
+
 .markdown-body table {
   border-collapse: separate;
   border-spacing: 0;
-  width: 100%;
-  margin: 1.4em 0;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 14px var(--pastel-shadow);
 }
 
 .markdown-body th {
@@ -520,14 +524,18 @@ html, body {
 }
 
 /* Tables */
+.markdown-body .mdloom-table {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.4em 0;
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: 0 4px 14px var(--ocean-shadow);
+}
+
 .markdown-body table {
   border-collapse: separate;
   border-spacing: 0;
-  width: 100%;
-  margin: 1.4em 0;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 14px var(--ocean-shadow);
 }
 
 .markdown-body th {
@@ -867,14 +875,18 @@ html, body {
 }
 
 /* Tables */
+.markdown-body .mdloom-table {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.4em 0;
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: 0 4px 14px var(--forest-shadow);
+}
+
 .markdown-body table {
   border-collapse: separate;
   border-spacing: 0;
-  width: 100%;
-  margin: 1.4em 0;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 14px var(--forest-shadow);
 }
 
 .markdown-body th {
@@ -1214,14 +1226,18 @@ html, body {
 }
 
 /* Tables */
+.markdown-body .mdloom-table {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.4em 0;
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: 0 4px 14px var(--sunset-shadow);
+}
+
 .markdown-body table {
   border-collapse: separate;
   border-spacing: 0;
-  width: 100%;
-  margin: 1.4em 0;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 14px var(--sunset-shadow);
 }
 
 .markdown-body th {
@@ -1561,14 +1577,18 @@ html, body {
 }
 
 /* Tables */
+.markdown-body .mdloom-table {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.4em 0;
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: 0 4px 14px var(--stone-shadow);
+}
+
 .markdown-body table {
   border-collapse: separate;
   border-spacing: 0;
-  width: 100%;
-  margin: 1.4em 0;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 14px var(--stone-shadow);
 }
 
 .markdown-body th {
@@ -1908,14 +1928,18 @@ html, body {
 }
 
 /* Tables */
+.markdown-body .mdloom-table {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.4em 0;
+  border-radius: 4px;
+  overflow-x: auto;
+  box-shadow: 0 2px 8px var(--business-shadow);
+}
+
 .markdown-body table {
   border-collapse: separate;
   border-spacing: 0;
-  width: 100%;
-  margin: 1.4em 0;
-  border-radius: 4px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px var(--business-shadow);
 }
 
 .markdown-body th {

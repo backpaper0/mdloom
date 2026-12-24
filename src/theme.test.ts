@@ -50,4 +50,15 @@ describe("getThemeCss", () => {
       expect(css).toContain(".markdown-body .mdloom-toc-title {");
     },
   );
+
+  it.each(listThemeNames())(
+    "sizes tables to their content and scrolls wide ones in the %s Theme",
+    (name) => {
+      const css = getThemeCss(name);
+      expect(css).toMatch(
+        /\.markdown-body \.mdloom-table \{[^}]*width: fit-content;[^}]*max-width: 100%;[^}]*overflow-x: auto;/,
+      );
+      expect(css).not.toMatch(/\.markdown-body table \{[^}]*width:/);
+    },
+  );
 });
