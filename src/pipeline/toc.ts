@@ -1,6 +1,6 @@
 import GithubSlugger from "github-slugger";
 import type { Element, ElementContent, Root as HastRoot } from "hast";
-import type { Heading, Root as MdastRoot } from "mdast";
+import type { Heading, Root as MdastRoot, Nodes } from "mdast";
 import { toString as mdastToString } from "mdast-util-to-string";
 import { visit } from "unist-util-visit";
 
@@ -11,7 +11,10 @@ const TOC_TITLE = "目次";
 
 export interface HeadingEntry {
   readonly depth: number;
-  /** The heading's plain text (inline formatting and links dropped). */
+  /**
+   * The heading's plain text (inline formatting and links dropped, line
+   * breaks turned into a space).
+   */
   readonly text: string;
   readonly id: string;
 }
@@ -26,16 +29,30 @@ export function assignHeadingIds(tree: MdastRoot): HeadingEntry[] {
   const entries: HeadingEntry[] = [];
 
   visit(tree, "heading", (node: Heading) => {
-    const text = mdastToString(node);
-    const id = slugger.slug(text);
+    const id = slugger.slug(mdastToString(node));
     node.data = {
       ...node.data,
       hProperties: { ...node.data?.hProperties, id },
     };
-    entries.push({ depth: node.depth, text, id });
+    entries.push({ depth: node.depth, text: headingText(node), id });
   });
 
   return entries;
+}
+
+/** Like `mdastToString`, but keeps the words around a line break apart. */
+function headingText(heading: Heading): string {
+  return mdastToString(breaksToSpaces(heading)).replace(/\s+/g, " ").trim();
+}
+
+function breaksToSpaces(node: Nodes): Nodes {
+  if (node.type === "break") {
+    return { type: "text", value: " " };
+  }
+  if ("children" in node) {
+    return { ...node, children: node.children.map(breaksToSpaces) } as Nodes;
+  }
+  return node;
 }
 
 /**

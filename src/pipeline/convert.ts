@@ -5,6 +5,7 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
+import { convertBrToBreak } from "./br.js";
 import {
   type DiagramRequest,
   renderDiagrams,
@@ -34,7 +35,8 @@ interface PendingCodeBlock {
  * Converts a single Markdown document (GFM) into an HTML fragment: Mermaid,
  * Vega, and Vega-Lite fences become inline SVG, other fenced code blocks
  * become Shiki-highlighted `<pre>` blocks, and local Images become embedded
- * `data:` URIs (see `image.ts`) resolved against `baseDir`. The result is
+ * `data:` URIs (see `image.ts`) resolved against `baseDir`. Of raw HTML, only
+ * `<br>` is kept (see `br.ts`); the rest is dropped. The result is
  * the converted content only — wrapping it in a full document with a Theme,
  * Diagram Viewer, and Image Viewer is out of scope here. Every heading gets
  * a GitHub-compatible slug `id`; with `options.toc`, a Table of Contents is
@@ -57,6 +59,7 @@ export async function convertMarkdownToHtml(
   let diagramIndex = 0;
   let codeIndex = 0;
 
+  convertBrToBreak(tree);
   const headings = assignHeadingIds(tree);
 
   visit(tree, "image", (node: Image) => {

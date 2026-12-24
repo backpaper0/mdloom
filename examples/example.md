@@ -42,6 +42,13 @@ mdloom examples/example.md -o example.html
 | Vega        | ` ```vega ` フェンスで記述するDiagram    |
 | Vega-Lite   | ` ```vega-lite ` フェンスで記述するDiagram |
 
+セル内の改行は`<br>`で書けます。
+
+| 手順 | 内容                                       |
+| ---- | ------------------------------------------ |
+| 変換 | Documentを用意する<br>`mdloom`コマンドを実行する |
+| 確認 | Outputをブラウザで開く<br>表示を確認する     |
+
 ### 引用とコードブロック
 
 > Diagramは変換時にSVG化され、OutputへDiagram Viewer付きで埋め込まれます。
