@@ -49,6 +49,14 @@ mdloom examples/example.md -o example.html
 | 変換 | Documentを用意する<br>`mdloom`コマンドを実行する |
 | 確認 | Outputをブラウザで開く<br>表示を確認する     |
 
+表の直前にHTMLコメントを書くと、指定した列を折り返さないようにできます。
+
+<!-- mdloom-table: nowrap=1,3 -->
+| オプション     | 説明 | 省略時 |
+| -------------- | ---- | ------ |
+| `--theme <name>` | 使用するThemeを名前で指定します。存在しない名前を指定するとエラーになり、利用可能なThemeの一覧がエラーメッセージに表示されます。`--css`と同時には指定できません。 | Default Theme |
+| `--toc`          | Documentのh2〜h3見出しへのリンクを並べたTable of Contentsを、Outputの先頭に挿入します。Documentがh1で始まる場合は、その直後に挿入します。 | 挿入しない |
+
 ### 引用とコードブロック
 
 > Diagramは変換時にSVG化され、OutputへDiagram Viewer付きで埋め込まれます。

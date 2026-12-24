@@ -14,6 +14,7 @@ import {
 } from "./diagram.js";
 import { highlightCode } from "./highlight.js";
 import { embedImage } from "./image.js";
+import { applyTableDirectives, wrapTables } from "./table.js";
 import { assignHeadingIds, insertToc } from "./toc.js";
 
 const MERMAID_LANG = "mermaid";
@@ -36,7 +37,8 @@ interface PendingCodeBlock {
  * Vega, and Vega-Lite fences become inline SVG, other fenced code blocks
  * become Shiki-highlighted `<pre>` blocks, and local Images become embedded
  * `data:` URIs (see `image.ts`) resolved against `baseDir`. Of raw HTML, only
- * `<br>` is kept (see `br.ts`); the rest is dropped. The result is
+ * `<br>` is kept (see `br.ts`); the rest is dropped, though `mdloom-table`
+ * comments control the table after them (see `table.ts`). The result is
  * the converted content only — wrapping it in a full document with a Theme,
  * Diagram Viewer, and Image Viewer is out of scope here. Every heading gets
  * a GitHub-compatible slug `id`; with `options.toc`, a Table of Contents is
@@ -59,6 +61,7 @@ export async function convertMarkdownToHtml(
   let diagramIndex = 0;
   let codeIndex = 0;
 
+  applyTableDirectives(tree);
   convertBrToBreak(tree);
   const headings = assignHeadingIds(tree);
 
@@ -103,6 +106,7 @@ export async function convertMarkdownToHtml(
   }
 
   const hastTree = unified().use(remarkRehype).runSync(tree);
+  wrapTables(hastTree);
   if (options.toc) {
     insertToc(hastTree, headings);
   }
