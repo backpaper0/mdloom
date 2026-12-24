@@ -5,6 +5,7 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { describe, expect, it } from "vitest";
+import { convertBrToBreak } from "./br.js";
 import { assignHeadingIds, insertToc } from "./toc.js";
 
 /** Runs the same mdast → hast → HTML steps as `convert.ts`, with or without a TOC. */
@@ -13,6 +14,7 @@ function render(markdown: string, toc: boolean): string {
     .use(remarkParse)
     .use(remarkGfm)
     .parse(markdown) as MdastRoot;
+  convertBrToBreak(tree);
   const headings = assignHeadingIds(tree);
   const hastTree = unified().use(remarkRehype).runSync(tree);
   if (toc) {
@@ -22,6 +24,12 @@ function render(markdown: string, toc: boolean): string {
 }
 
 describe("assignHeadingIds", () => {
+  it("ignores <br> when building the id", () => {
+    const html = render("## A<br>B\n", false);
+
+    expect(html).toContain('<h2 id="ab">A<br>\nB</h2>');
+  });
+
   it("gives every heading a GitHub-compatible slug id", () => {
     const html = render("# Hello World\n\n## 日本語 の見出し\n", false);
 
@@ -80,6 +88,17 @@ describe("insertToc", () => {
     expect(html).toContain(
       '<ul><li><a href="#orphan">Orphan</a></li><li><a href="#a">A</a></li></ul>',
     );
+  });
+
+  it.each([
+    ["<br>", "## A<br>B\n"],
+    ["<br> surrounded by spaces", "## A <br> B\n"],
+    ["<br> inside inline formatting", "## **A<br>B**\n"],
+    ["a Markdown hard line break", "A  \nB\n---\n"],
+  ])("shows %s in a heading as a single space", (_name, markdown) => {
+    const html = render(markdown, true);
+
+    expect(html).toMatch(/<li><a href="#[^"]+">A B<\/a><\/li>/);
   });
 
   it("outputs nothing when there are no h2 or h3 headings", () => {

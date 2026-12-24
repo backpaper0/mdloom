@@ -69,6 +69,11 @@ mdloom <input.md> -o <output.html> [--theme <name>] [--css <path>] [--font <path
 
 `--toc`の有無に関係なく、すべての見出しにはGitHub互換の`id`(例: `## 使い方` → `id="使い方"`)が付くため、Document内に`[使い方](#使い方)`のように書いた見出しへのリンクもOutputでそのまま機能します。
 
+Document中に書いた`<br>`は、表のセル内を含めてOutputに改行として反映されます(属性は捨てられます)。`<br>`以外の生のHTMLタグはOutputに出力されません。
+
+> [!NOTE]
+> `<br>`で行を始めて、そのすぐ次の行に文章を続けると、GFMの仕様で全体が1つのHTMLブロックとして扱われ、文章ごとOutputに出力されません。`<br>`だけの行の後には空行を入れてください。
+
 利用可能なTheme名の一覧表示や、ThemeのCSSをファイルへ書き出したい場合は`mdloom theme`サブコマンドを使います。
 
 ```sh
