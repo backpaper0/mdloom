@@ -36,6 +36,10 @@ _Avoid_: プレビュー、ポップアップ
 `--toc`指定時にOutputの先頭(Documentが見出しh1で始まる場合はその直後)へ置かれる、Documentのh2〜h3見出しへのリンクを入れ子で並べた目次。略称はTOC。
 _Avoid_: 目次リスト、インデックス
 
+**Preview**:
+Documentの変更に追従して、Output相当の内容をブラウザに表示し続ける機能(`mdloom preview`)。Outputのファイルは書き出さない。Diagram Viewer・Source Viewer・Image Viewerとは別の概念であり、それらをプレビューとは呼ばない。
+_Avoid_: ビューアー、開発サーバー
+
 **Theme**:
 Outputに適用されるフォントとCSSの組。変換時に差し替え可能。
 _Avoid_: スタイル、スキン

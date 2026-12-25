@@ -13,6 +13,20 @@ const MIME_TYPES: Readonly<Record<string, string>> = {
 const REMOTE_URL_PATTERN = /^([a-z][a-z0-9+.-]*:)?\/\//i;
 
 /**
+ * The file an Image's `url` refers to, or `undefined` if it isn't a local
+ * file (a remote URL or a `data:` URI).
+ */
+export function resolveImagePath(
+  url: string,
+  baseDir: string,
+): string | undefined {
+  if (REMOTE_URL_PATTERN.test(url) || url.startsWith("data:")) {
+    return undefined;
+  }
+  return resolve(baseDir, url);
+}
+
+/**
  * Resolves a single Image's `url` (the `path` in a Markdown `![alt](path)`)
  * to a `data:` URI, so it embeds into the self-contained Output like a
  * Diagram does. Remote URLs (`http://`, `https://`, protocol-relative `//`)
@@ -26,7 +40,8 @@ export async function embedImage(
   url: string,
   baseDir: string,
 ): Promise<string> {
-  if (REMOTE_URL_PATTERN.test(url) || url.startsWith("data:")) {
+  const path = resolveImagePath(url, baseDir);
+  if (path === undefined) {
     return url;
   }
 
@@ -38,7 +53,6 @@ export async function embedImage(
     );
   }
 
-  const path = resolve(baseDir, url);
   let bytes: Buffer;
   try {
     bytes = await readFile(path);
