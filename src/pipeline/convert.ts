@@ -13,7 +13,7 @@ import {
   type VegaDiagramRequest,
 } from "./diagram.js";
 import { highlightCode } from "./highlight.js";
-import { embedImage } from "./image.js";
+import { embedImage, resolveImagePath } from "./image.js";
 import { applyTableDirectives, wrapTables } from "./table.js";
 import { assignHeadingIds, insertToc } from "./toc.js";
 
@@ -24,6 +24,11 @@ const VEGA_LITE_LANG = "vega-lite";
 export interface ConvertOptions {
   /** Insert a Table of Contents of the h2–h3 headings (`--toc`). */
   readonly toc?: boolean;
+  /**
+   * Called with the path of every local Image, before any of them is read,
+   * so that one unreadable Image doesn't hide the others.
+   */
+  readonly onImage?: (path: string) => void;
 }
 
 interface PendingCodeBlock {
@@ -90,6 +95,12 @@ export async function convertMarkdownToHtml(
     }
   });
 
+  for (const node of imageNodes) {
+    const path = resolveImagePath(node.url, baseDir);
+    if (path !== undefined) {
+      options.onImage?.(path);
+    }
+  }
   for (const node of imageNodes) {
     const originalUrl = node.url;
     node.url = await embedImage(originalUrl, baseDir);

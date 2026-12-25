@@ -391,4 +391,56 @@ describe("run", () => {
     expect(error).toHaveBeenCalledWith(expect.stringContaining("mdloom:"));
     error.mockRestore();
   });
+
+  describe("preview", () => {
+    it.each([
+      ["no Document", [], "usage: mdloom"],
+      ["two Documents", ["a.md", "b.md"], "usage: mdloom"],
+      ["-o", ["doc.md", "-o", "out.html"], "Unknown option '-o'"],
+      ["a missing Document", ["missing.md"], "ENOENT"],
+      ["a missing --css file", ["doc.md", "--css", "missing.css"], "ENOENT"],
+      ["an unknown Theme", ["doc.md", "--theme", "x"], "unknown theme"],
+      ["an invalid port", ["doc.md", "--port", "80a"], "invalid port"],
+      ["a too large port", ["doc.md", "--port", "65536"], "invalid port"],
+      [
+        "--theme with --css",
+        ["doc.md", "--theme", "ocean", "--css", "a.css"],
+        "cannot be used together",
+      ],
+    ])("exits with an error for %s", async (_, args, message) => {
+      await writeFile(join(dir, "doc.md"), "text\n");
+      const consoleError = vi
+        .spyOn(console, "error")
+        .mockImplementation(() => {});
+
+      const exitCode = await run([
+        "preview",
+        ...args.map((arg) => (/\.\w+$/.test(arg) ? join(dir, arg) : arg)),
+      ]);
+
+      expect(exitCode).toBe(1);
+      expect(consoleError).toHaveBeenCalledWith(
+        expect.stringContaining(message),
+      );
+      consoleError.mockRestore();
+    });
+
+    it("prints the URL and runs until SIGINT", async () => {
+      await writeFile(join(dir, "doc.md"), "text\n");
+      const write = vi
+        .spyOn(process.stdout, "write")
+        .mockImplementation(() => true);
+
+      const exitCode = run(["preview", join(dir, "doc.md"), "--port", "0"]);
+      await vi.waitFor(() =>
+        expect(write).toHaveBeenCalledWith(
+          expect.stringMatching(/^Preview: http:\/\/localhost:\d+\/\n$/),
+        ),
+      );
+      process.emit("SIGINT");
+
+      expect(await exitCode).toBe(0);
+      write.mockRestore();
+    });
+  });
 });
